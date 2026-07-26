@@ -23,235 +23,286 @@ h1{font-size:20px;font-weight:700;}
 .day-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
 .day-title{font-size:19px;font-weight:700;margin-bottom:.9rem;}
 .tip{background:rgba(108,92,231,.12);border-left:3px solid var(--accent2);border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:1.1rem;font-size:13px;}
+.section-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:1.1rem 0 .5rem;}
 .ex{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;}
-.ex-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.ex-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;}
 .ex-name{font-weight:700;font-size:15px;}
-.ex-badge{font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:1px 8px;}
-.set{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px dashed var(--border);}
+.ex-badge{font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:1px 8px;white-space:nowrap;flex-shrink:0;}
+.ex-badge.pr{color:#ffd93d;border-color:#ffd93d;}
+.set{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--border);}
 .set:last-child{border-bottom:none;}
-.set-label{color:var(--muted);}
+.set-label{color:var(--muted);flex-shrink:0;}
+.set-val{text-align:right;}
 .ex-note{font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--border);}
 .log-row{display:flex;gap:6px;margin-top:10px;}
 .log-row input{flex:1;min-width:0;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 8px;font-size:13px;}
 .log-row button{background:var(--accent);border:none;color:#08110d;font-weight:700;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;}
 .log-hist{margin-top:8px;font-size:12px;color:var(--muted);}
 .log-hist span.new{color:var(--accent);font-weight:600;}
+.cardio{background:rgba(0,150,255,.1);border-radius:10px;padding:12px 14px;margin-top:1rem;font-size:13px;}
+.cardio-label{font-size:11px;font-weight:700;color:#4ea8ff;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
 .rule-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;}
 .rule-title{font-weight:700;margin-bottom:8px;font-size:14px;}
 .rule-row{display:flex;gap:10px;font-size:13px;padding:5px 0;}
-.num{min-width:20px;height:20px;border-radius:50%;background:var(--card2);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.num{min-width:20px;height:20px;border-radius:50%;background:var(--card2);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .num.warn{background:rgba(255,107,107,.15);color:var(--warn);}
 .bw-box{display:flex;gap:6px;margin-bottom:10px;}
 .bw-box input{flex:1;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px;font-size:13px;}
 .bw-box button{background:var(--accent2);border:none;color:#fff;font-weight:700;border-radius:8px;padding:8px 14px;font-size:13px;}
 .bw-list{font-size:12px;color:var(--muted);max-height:120px;overflow:auto;}
-.pr-tag{color:var(--accent);font-weight:700;}
 </style>
 </head>
 <body>
 <div class="container">
   <h1>Plan de Entrenamiento</h1>
-  <div class="subtitle">4 días · Push / Pull / Legs / Full Body — registro incluido, se guarda en este navegador</div>
+  <div class="subtitle">4 días · Hipertrofia + Recomposición — pesos de referencia + registro de progreso</div>
 
   <div class="tabs">
-    <div class="tab active" onclick="show('push',this)">Push</div>
-    <div class="tab" onclick="show('pull',this)">Pull</div>
-    <div class="tab" onclick="show('legs',this)">Legs</div>
-    <div class="tab" onclick="show('full',this)">Full Body</div>
-    <div class="tab" onclick="show('reglas',this)">Reglas</div>
+    <div class="tab active" onclick="show('push',this)">Lunes — Push</div>
+    <div class="tab" onclick="show('pull',this)">Martes — Pull</div>
+    <div class="tab" onclick="show('legs',this)">Miércoles — Legs</div>
+    <div class="tab" onclick="show('fb',this)">Viernes — Full Body</div>
+    <div class="tab" onclick="show('rules',this)">Reglas</div>
   </div>
 
   <!-- PUSH -->
   <div id="push" class="panel active">
-    <div class="day-label">Lunes</div>
-    <div class="day-title">Push</div>
-    <div class="tip">Calentamiento: Dip en máquina — 2 series hasta fallo técnico (tu máximo actual: 7–8 reps).</div>
+    <div class="day-label">Día 1 · Lunes</div>
+    <div class="day-title">Push — Pecho, Hombros, Tríceps</div>
+    <div class="tip">Calentamiento: fondos en paralelas — 2 × 6-8 reps.</div>
+
+    <div class="ex" data-id="push-plano">
+      <div class="ex-head"><div class="ex-name">1. Press plano Smith</div><div class="ex-badge">Compuesto</div></div>
+      <div class="set"><div class="set-label">Calent. 1</div><div class="set-val">Barra sola · 12 reps</div></div>
+      <div class="set"><div class="set-label">Calent. 2</div><div class="set-val">40 kg total · 8 reps</div></div>
+      <div class="set"><div class="set-label">Serie 1–2</div><div class="set-val">60 kg total · 8–10 reps</div></div>
+      <div class="set"><div class="set-label">Serie 3</div><div class="set-val">60 kg total · fallo ≥6</div></div>
+      <div class="ex-note">Nunca lo has probado en plano — arranca en 60 kg (tu máximo en inclinado) y ajusta la próxima sesión.</div>
+      <div class="log-row"><input type="number" placeholder="kg" id="push-plano-kg"><input type="number" placeholder="reps" id="push-plano-reps"><button onclick="logSet('push-plano')">Guardar</button></div>
+      <div class="log-hist" id="push-plano-hist"></div>
+    </div>
 
     <div class="ex" data-id="push-inclinado">
-      <div class="ex-head"><div class="ex-name">Press inclinado Smith</div><div class="ex-badge">Compuesto</div></div>
-      <div class="set"><div class="set-label">Serie 1–2</div><div>50 kg · 8–10 reps</div></div>
-      <div class="set"><div class="set-label">Serie 3</div><div>50 kg · fallo (mín. 6)</div></div>
-      <div class="ex-note">Tu máximo probado son 60 kg × 5 (fuerza). Trabajamos en 50 kg para hipertrofia real. Sube a 55 kg cuando domines 3×10 durante 2–3 semanas seguidas.</div>
+      <div class="ex-head"><div class="ex-name">2. Press inclinado Smith</div><div class="ex-badge">Hipertrofia</div></div>
+      <div class="set"><div class="set-label">Serie 1–2</div><div class="set-val">50 kg total · 8–10 reps</div></div>
+      <div class="set"><div class="set-label">Serie 3</div><div class="set-val">50 kg total · fallo ≥6</div></div>
+      <div class="ex-note">Tu máximo probado son 60 kg × 5 (fuerza). En 50 kg trabajas hipertrofia real. Sube a 55 kg cuando domines 3×10.</div>
       <div class="log-row"><input type="number" placeholder="kg" id="push-inclinado-kg"><input type="number" placeholder="reps" id="push-inclinado-reps"><button onclick="logSet('push-inclinado')">Guardar</button></div>
       <div class="log-hist" id="push-inclinado-hist"></div>
     </div>
 
     <div class="ex" data-id="push-militar">
-      <div class="ex-head"><div class="ex-name">Press militar (mancuernas)</div><div class="ex-badge">Compuesto</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>20 kg/mano · 10 reps</div></div>
-      <div class="set"><div class="set-label">Serie 4</div><div>20 kg/mano · drop set</div></div>
+      <div class="ex-head"><div class="ex-name">3. Press militar (mancuernas)</div><div class="ex-badge">Hipertrofia</div></div>
+      <div class="set"><div class="set-label">Serie 1</div><div class="set-val">18 kg/mano · 10 reps</div></div>
+      <div class="set"><div class="set-label">Serie 2–3</div><div class="set-val">20 kg/mano · 8 reps</div></div>
+      <div class="ex-note">Control 3 seg en la bajada. Si el hombro molesta, reduce arco de movimiento, no el peso.</div>
       <div class="log-row"><input type="number" placeholder="kg/mano" id="push-militar-kg"><input type="number" placeholder="reps" id="push-militar-reps"><button onclick="logSet('push-militar')">Guardar</button></div>
       <div class="log-hist" id="push-militar-hist"></div>
     </div>
 
-    <div class="ex" data-id="push-plano">
-      <div class="ex-head"><div class="ex-name">Press pecho plano (mancuernas)</div><div class="ex-badge">Compuesto</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>25 kg/mano · 10 reps</div></div>
-      <div class="set"><div class="set-label">Serie 4</div><div>25 kg/mano · drop set</div></div>
-      <div class="log-row"><input type="number" placeholder="kg/mano" id="push-plano-kg"><input type="number" placeholder="reps" id="push-plano-reps"><button onclick="logSet('push-plano')">Guardar</button></div>
-      <div class="log-hist" id="push-plano-hist"></div>
+    <div class="ex" data-id="push-frontales">
+      <div class="ex-head"><div class="ex-name">4. Elevaciones frontales (mancuernas)</div><div class="ex-badge">Aislamiento</div></div>
+      <div class="set"><div class="set-label">Serie 1–2</div><div class="set-val">10 kg/mano · 10 reps/lado</div></div>
+      <div class="set"><div class="set-label">Serie 3</div><div class="set-val">8 kg/mano · fallo</div></div>
+      <div class="ex-note">Unilateral. Codo ligeramente flexionado, sin balancear el torso. Sin laterales por el hombro.</div>
+      <div class="log-row"><input type="number" placeholder="kg/mano" id="push-frontales-kg"><input type="number" placeholder="reps" id="push-frontales-reps"><button onclick="logSet('push-frontales')">Guardar</button></div>
+      <div class="log-hist" id="push-frontales-hist"></div>
     </div>
 
     <div class="ex" data-id="push-triceps">
-      <div class="ex-head"><div class="ex-name">Extensión tríceps (polea)</div><div class="ex-badge">Aislamiento</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>hasta fallo · 1 rep más imposible</div></div>
+      <div class="ex-head"><div class="ex-name">5. Extensión tríceps polea</div><div class="ex-badge">Aislamiento</div></div>
+      <div class="set"><div class="set-label">Serie 1–2</div><div class="set-val">peso moderado · 12 reps</div></div>
+      <div class="set"><div class="set-label">Serie 3</div><div class="set-val">rest-pause al fallo</div></div>
+      <div class="ex-note">Codos pegados al cuerpo. Cuando llegues a 12 con facilidad, sube el pin.</div>
       <div class="log-row"><input type="number" placeholder="kg" id="push-triceps-kg"><input type="number" placeholder="reps" id="push-triceps-reps"><button onclick="logSet('push-triceps')">Guardar</button></div>
       <div class="log-hist" id="push-triceps-hist"></div>
     </div>
 
-    <div class="tip">Cardio: cinta, inclinación 10, velocidad 4.5–5, 30 min.</div>
+    <div class="cardio"><div class="cardio-label">Cardio final</div>20 min caminata · inclinación 10 · velocidad 4.5–5</div>
   </div>
 
   <!-- PULL -->
   <div id="pull" class="panel">
-    <div class="day-label">Martes</div>
-    <div class="day-title">Pull</div>
-    <div class="tip"><strong>Alternancia semanal:</strong> Semana A → remo primero. Semana B → jalones primero. Así ningún ejercicio se hace siempre fatigado.</div>
+    <div class="day-label">Día 2 · Martes</div>
+    <div class="day-title">Pull — Espalda, Bíceps</div>
+    <div class="tip">Calentamiento: remo con mancuernas ligeras — 2 × 12 reps.<br><br><strong>Alternancia:</strong> Semana A → remo primero. Semana B → jalones primero.</div>
 
     <div class="ex" data-id="pull-jalones">
-      <div class="ex-head"><div class="ex-name">Jalones dorsales</div><div class="ex-badge">Compuesto</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>55–60 kg · 10–12 reps</div></div>
+      <div class="ex-head"><div class="ex-name">1. Jalones en polea alta</div><div class="ex-badge">Compuesto</div></div>
+      <div class="set"><div class="set-label">Calentamiento</div><div class="set-val">40 kg · 12 reps</div></div>
+      <div class="set"><div class="set-label">Serie 1–2</div><div class="set-val">55 kg · 10 reps</div></div>
+      <div class="set"><div class="set-label">Serie 3</div><div class="set-val">55 kg · fallo</div></div>
+      <div class="ex-note">No saltes a 60 kg si pierdes recorrido completo. Técnica antes que peso.</div>
       <div class="log-row"><input type="number" placeholder="kg" id="pull-jalones-kg"><input type="number" placeholder="reps" id="pull-jalones-reps"><button onclick="logSet('pull-jalones')">Guardar</button></div>
       <div class="log-hist" id="pull-jalones-hist"></div>
     </div>
 
     <div class="ex" data-id="pull-remo">
-      <div class="ex-head"><div class="ex-name">Remo (máquina/sentado)</div><div class="ex-badge">Compuesto</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>55 kg · 10 reps</div></div>
-      <div class="ex-note">Con 60 kg pierdes técnica. Mantén 55 kg hasta que la ejecución sea limpia 3×10.</div>
+      <div class="ex-head"><div class="ex-name">2. Remo en máquina</div><div class="ex-badge">Hipertrofia</div></div>
+      <div class="set"><div class="set-label">Serie 1–2</div><div class="set-val">55 kg · 10 reps</div></div>
+      <div class="set"><div class="set-label">Serie 3</div><div class="set-val">55→40 kg · drop set al fallo</div></div>
+      <div class="ex-note">Aprieta escápulas al final de cada rep. Si compensas con lumbar, baja a 50 kg.</div>
       <div class="log-row"><input type="number" placeholder="kg" id="pull-remo-kg"><input type="number" placeholder="reps" id="pull-remo-reps"><button onclick="logSet('pull-remo')">Guardar</button></div>
       <div class="log-hist" id="pull-remo-hist"></div>
     </div>
 
-    <div class="ex" data-id="pull-lat">
-      <div class="ex-head"><div class="ex-name">Lat push down</div><div class="ex-badge">Aislamiento</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>15 reps</div></div>
-      <div class="log-row"><input type="number" placeholder="kg" id="pull-lat-kg"><input type="number" placeholder="reps" id="pull-lat-reps"><button onclick="logSet('pull-lat')">Guardar</button></div>
-      <div class="log-hist" id="pull-lat-hist"></div>
-    </div>
-
     <div class="ex" data-id="pull-curl">
-      <div class="ex-head"><div class="ex-name">Curl barra W</div><div class="ex-badge">Aislamiento</div></div>
-      <div class="set"><div class="set-label">Calentamiento</div><div>~8 kg (barra sola) · 12 reps</div></div>
-      <div class="set"><div class="set-label">Serie 1–2</div><div>~20 kg · 10 reps</div></div>
-      <div class="set"><div class="set-label">Serie 3</div><div>~25 kg · fallo</div></div>
+      <div class="ex-head"><div class="ex-name">3. Curl barra W (banco sentado)</div><div class="ex-badge">Hipertrofia</div></div>
+      <div class="set"><div class="set-label">Calentamiento</div><div class="set-val">~8 kg total (barra sola) · 12 reps</div></div>
+      <div class="set"><div class="set-label">Serie 1–2</div><div class="set-val">~20 kg total · 8 reps</div></div>
+      <div class="set"><div class="set-label">Serie 3</div><div class="set-val">~25 kg total · fallo</div></div>
+      <div class="ex-note">1 calentamiento + 3 series reales. No acumules más series de calentamiento.</div>
       <div class="log-row"><input type="number" placeholder="kg total" id="pull-curl-kg"><input type="number" placeholder="reps" id="pull-curl-reps"><button onclick="logSet('pull-curl')">Guardar</button></div>
       <div class="log-hist" id="pull-curl-hist"></div>
     </div>
 
-    <div class="ex" data-id="pull-spider">
-      <div class="ex-head"><div class="ex-name">Curl spider</div><div class="ex-badge">Aislamiento</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>hasta fallo · 1 rep más imposible</div></div>
-      <div class="log-row"><input type="number" placeholder="kg" id="pull-spider-kg"><input type="number" placeholder="reps" id="pull-spider-reps"><button onclick="logSet('pull-spider')">Guardar</button></div>
-      <div class="log-hist" id="pull-spider-hist"></div>
+    <div class="ex" data-id="pull-curlmanc">
+      <div class="ex-head"><div class="ex-name">4. Curl mancuernas (banco inclinado)</div><div class="ex-badge">Aislamiento</div></div>
+      <div class="set"><div class="set-label">Serie 1–3</div><div class="set-val">12.5 kg/mano · 10 reps</div></div>
+      <div class="ex-note">Banco a 60°. Supina la muñeca al subir — mayor estiramiento del bíceps que sentado recto.</div>
+      <div class="log-row"><input type="number" placeholder="kg/mano" id="pull-curlmanc-kg"><input type="number" placeholder="reps" id="pull-curlmanc-reps"><button onclick="logSet('pull-curlmanc')">Guardar</button></div>
+      <div class="log-hist" id="pull-curlmanc-hist"></div>
     </div>
 
-    <div class="tip">Cardio: cinta, inclinación 10, velocidad 4.5–5, 30 min.</div>
+    <div class="ex" data-id="pull-lat">
+      <div class="ex-head"><div class="ex-name">5. Lat push down (polea)</div><div class="ex-badge">Aislamiento</div></div>
+      <div class="set"><div class="set-label">Serie 1–3</div><div class="set-val">peso moderado · 15 reps</div></div>
+      <div class="ex-note">Brazos semiflexionados, empuja hacia caderas. Activa dorsal bajo y serrato.</div>
+      <div class="log-row"><input type="number" placeholder="kg" id="pull-lat-kg"><input type="number" placeholder="reps" id="pull-lat-reps"><button onclick="logSet('pull-lat')">Guardar</button></div>
+      <div class="log-hist" id="pull-lat-hist"></div>
+    </div>
+
+    <div class="cardio"><div class="cardio-label">Cardio final</div>20 min caminata · inclinación 10 · velocidad 4.5–5</div>
   </div>
 
   <!-- LEGS -->
   <div id="legs" class="panel">
-    <div class="day-label">Miércoles</div>
-    <div class="day-title">Legs</div>
-    <div class="tip">Calentamiento: sentadilla sin peso — 2 series × 12 reps.</div>
+    <div class="day-label">Día 3 · Miércoles</div>
+    <div class="day-title">Legs — Cuádriceps, Femoral, Gemelos</div>
+    <div class="tip">Rodilla: evita colapso hacia adentro en sentadilla. Si hay dolor, reduce profundidad, nunca fuerces el rango.</div>
 
     <div class="ex" data-id="legs-smith">
-      <div class="ex-head"><div class="ex-name">Sentadilla Smith</div><div class="ex-badge">Compuesto</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>12 reps</div></div>
+      <div class="ex-head"><div class="ex-name">1. Sentadilla Smith</div><div class="ex-badge">Compuesto</div></div>
+      <div class="set"><div class="set-label">Calentamiento</div><div class="set-val">20 kg total · 12 reps</div></div>
+      <div class="set"><div class="set-label">Serie 1</div><div class="set-val">40 kg total · 10 reps</div></div>
+      <div class="set"><div class="set-label">Serie 2–3</div><div class="set-val">60 kg total · 8–10 reps</div></div>
+      <div class="ex-note">Bajado de 70 kg a 60 kg para asegurar técnica. Sube cuando domines 3×10 limpio. Hazlo primero en la sesión — con fatiga previa pierdes fuerza aquí.</div>
       <div class="log-row"><input type="number" placeholder="kg" id="legs-smith-kg"><input type="number" placeholder="reps" id="legs-smith-reps"><button onclick="logSet('legs-smith')">Guardar</button></div>
       <div class="log-hist" id="legs-smith-hist"></div>
     </div>
 
-    <div class="ex" data-id="legs-sumo">
-      <div class="ex-head"><div class="ex-name">Sumo squat</div><div class="ex-badge">Compuesto</div></div>
-      <div class="set"><div class="set-label">Serie 1–4</div><div>15 reps</div></div>
-      <div class="log-row"><input type="number" placeholder="kg" id="legs-sumo-kg"><input type="number" placeholder="reps" id="legs-sumo-reps"><button onclick="logSet('legs-sumo')">Guardar</button></div>
-      <div class="log-hist" id="legs-sumo-hist"></div>
-    </div>
-
-    <div class="ex" data-id="legs-prensa">
-      <div class="ex-head"><div class="ex-name">Prensa de pierna</div><div class="ex-badge">Compuesto</div></div>
-      <div class="set"><div class="set-label">Serie 1–4</div><div>15 reps</div></div>
-      <div class="log-row"><input type="number" placeholder="kg" id="legs-prensa-kg"><input type="number" placeholder="reps" id="legs-prensa-reps"><button onclick="logSet('legs-prensa')">Guardar</button></div>
-      <div class="log-hist" id="legs-prensa-hist"></div>
-    </div>
-
     <div class="ex" data-id="legs-curl">
-      <div class="ex-head"><div class="ex-name">Curl femoral (sentado/tumbado)</div><div class="ex-badge pr-tag">Prioridad</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>10 reps</div></div>
-      <div class="ex-note">Ejercicio clave para corregir el desequilibrio cuádriceps/isquios y cuidar la rodilla. No lo saltes.</div>
+      <div class="ex-head"><div class="ex-name">2. Curl femoral sentado</div><div class="ex-badge pr">Prioridad</div></div>
+      <div class="set"><div class="set-label">Serie 1–3</div><div class="set-val">peso moderado · 12 reps</div></div>
+      <div class="ex-note">Sin femoral fuerte hay desbalance cuád/isquio = riesgo directo de rodilla. Empieza con un peso que controles bien y sube gradual.</div>
       <div class="log-row"><input type="number" placeholder="kg" id="legs-curl-kg"><input type="number" placeholder="reps" id="legs-curl-reps"><button onclick="logSet('legs-curl')">Guardar</button></div>
       <div class="log-hist" id="legs-curl-hist"></div>
     </div>
 
+    <div class="ex" data-id="legs-prensa">
+      <div class="ex-head"><div class="ex-name">3. Press de piernas</div><div class="ex-badge">Hipertrofia</div></div>
+      <div class="set"><div class="set-label">Calentamiento</div><div class="set-val">80 kg total · 8 reps</div></div>
+      <div class="set"><div class="set-label">Serie 1–3</div><div class="set-val">120 kg total · 10 reps</div></div>
+      <div class="ex-note">Pausa 2 seg abajo en rep 5. No bloquees rodillas arriba.</div>
+      <div class="log-row"><input type="number" placeholder="kg" id="legs-prensa-kg"><input type="number" placeholder="reps" id="legs-prensa-reps"><button onclick="logSet('legs-prensa')">Guardar</button></div>
+      <div class="log-hist" id="legs-prensa-hist"></div>
+    </div>
+
+    <div class="ex" data-id="legs-extension">
+      <div class="ex-head"><div class="ex-name">4. Extensión de cuádriceps</div><div class="ex-badge">Aislamiento</div></div>
+      <div class="set"><div class="set-label">Serie 1–2</div><div class="set-val">100 kg total · 10 reps</div></div>
+      <div class="set"><div class="set-label">Serie 3–4</div><div class="set-val">120 kg total · 10 reps</div></div>
+      <div class="ex-note">Si hay molestia en rodilla, reduce el rango en el punto de extensión final.</div>
+      <div class="log-row"><input type="number" placeholder="kg" id="legs-extension-kg"><input type="number" placeholder="reps" id="legs-extension-reps"><button onclick="logSet('legs-extension')">Guardar</button></div>
+      <div class="log-hist" id="legs-extension-hist"></div>
+    </div>
+
     <div class="ex" data-id="legs-gemelo">
-      <div class="ex-head"><div class="ex-name">Elevación de talones</div><div class="ex-badge">Aislamiento</div></div>
-      <div class="set"><div class="set-label">Serie 1–4</div><div>20 reps</div></div>
+      <div class="ex-head"><div class="ex-name">5. Elevación de talones Smith</div><div class="ex-badge">Resistencia</div></div>
+      <div class="set"><div class="set-label">Serie 1–4</div><div class="set-val">40 kg total · 20 reps</div></div>
+      <div class="ex-note">Pausa 1 seg arriba en cada rep. Los gemelos responden mejor a rep alta + contracción isométrica.</div>
       <div class="log-row"><input type="number" placeholder="kg" id="legs-gemelo-kg"><input type="number" placeholder="reps" id="legs-gemelo-reps"><button onclick="logSet('legs-gemelo')">Guardar</button></div>
       <div class="log-hist" id="legs-gemelo-hist"></div>
     </div>
 
-    <div class="tip">Cardio: cinta, inclinación 10, velocidad 4.5–5, 30 min.</div>
+    <div class="cardio"><div class="cardio-label">Cardio final</div>15 min caminata · inclinación 10 · velocidad 4.5–5 + 5 min estiramiento</div>
   </div>
 
   <!-- FULL BODY -->
-  <div id="full" class="panel">
-    <div class="day-label">Viernes</div>
-    <div class="day-title">Full Body</div>
-    <div class="tip">Este día sustituye al segundo Push original: da frecuencia ×2/semana a pecho, espalda e isquios.</div>
+  <div id="fb" class="panel">
+    <div class="day-label">Día 4 · Viernes</div>
+    <div class="day-title">Full Body — Segunda frecuencia en grupos clave</div>
+    <div class="tip">Segunda frecuencia semanal para pecho, espalda y femoral. Si el tiempo aprieta, prioriza los 3 primeros ejercicios.<br><br><strong>Pecho:</strong> el ángulo que no hiciste primero el lunes, va primero hoy.<br><strong>Espalda:</strong> el que no fue primero el martes, va primero hoy.</div>
 
-    <div class="ex" data-id="full-press">
-      <div class="ex-head"><div class="ex-name">Press de pecho (máquina/mancuernas)</div><div class="ex-badge">Compuesto</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>10 reps</div></div>
-      <div class="log-row"><input type="number" placeholder="kg" id="full-press-kg"><input type="number" placeholder="reps" id="full-press-reps"><button onclick="logSet('full-press')">Guardar</button></div>
-      <div class="log-hist" id="full-press-hist"></div>
+    <div class="section-label">Pecho</div>
+    <div class="ex" data-id="fb-press">
+      <div class="ex-head"><div class="ex-name">1. Press Smith (ángulo alterno al lunes)</div><div class="ex-badge">Hipertrofia</div></div>
+      <div class="set"><div class="set-label">Serie 1–3</div><div class="set-val">60 kg total · 8–10 reps</div></div>
+      <div class="ex-note">Ángulo distinto al lunes = fibras distintas del pecho.</div>
+      <div class="log-row"><input type="number" placeholder="kg" id="fb-press-kg"><input type="number" placeholder="reps" id="fb-press-reps"><button onclick="logSet('fb-press')">Guardar</button></div>
+      <div class="log-hist" id="fb-press-hist"></div>
     </div>
 
-    <div class="ex" data-id="full-remo">
-      <div class="ex-head"><div class="ex-name">Remo o jalón (el que no lideró el martes)</div><div class="ex-badge">Compuesto</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>10–12 reps</div></div>
-      <div class="log-row"><input type="number" placeholder="kg" id="full-remo-kg"><input type="number" placeholder="reps" id="full-remo-reps"><button onclick="logSet('full-remo')">Guardar</button></div>
-      <div class="log-hist" id="full-remo-hist"></div>
+    <div class="section-label">Espalda</div>
+    <div class="ex" data-id="fb-espalda">
+      <div class="ex-head"><div class="ex-name">2. Remo o Jalones (alterno al martes)</div><div class="ex-badge">Hipertrofia</div></div>
+      <div class="set"><div class="set-label">Serie 1–3</div><div class="set-val">55 kg · 10 reps</div></div>
+      <div class="log-row"><input type="number" placeholder="kg" id="fb-espalda-kg"><input type="number" placeholder="reps" id="fb-espalda-reps"><button onclick="logSet('fb-espalda')">Guardar</button></div>
+      <div class="log-hist" id="fb-espalda-hist"></div>
     </div>
 
-    <div class="ex" data-id="full-curl">
-      <div class="ex-head"><div class="ex-name">Curl femoral</div><div class="ex-badge pr-tag">Prioridad</div></div>
-      <div class="set"><div class="set-label">Serie 1–3</div><div>10 reps</div></div>
-      <div class="log-row"><input type="number" placeholder="kg" id="full-curl-kg"><input type="number" placeholder="reps" id="full-curl-reps"><button onclick="logSet('full-curl')">Guardar</button></div>
-      <div class="log-hist" id="full-curl-hist"></div>
+    <div class="section-label">Femoral</div>
+    <div class="ex" data-id="fb-curl">
+      <div class="ex-head"><div class="ex-name">3. Curl femoral tumbado</div><div class="ex-badge pr">Prioridad</div></div>
+      <div class="set"><div class="set-label">Serie 1–3</div><div class="set-val">peso moderado · 12 reps</div></div>
+      <div class="ex-note">Variante distinta al sentado del miércoles — más énfasis en femoral distal.</div>
+      <div class="log-row"><input type="number" placeholder="kg" id="fb-curl-kg"><input type="number" placeholder="reps" id="fb-curl-reps"><button onclick="logSet('fb-curl')">Guardar</button></div>
+      <div class="log-hist" id="fb-curl-hist"></div>
     </div>
 
-    <div class="ex" data-id="full-core">
-      <div class="ex-head"><div class="ex-name">Core: crunch + plancha</div><div class="ex-badge">Aislamiento</div></div>
-      <div class="set"><div class="set-label">Crunch</div><div>3 × 25 reps</div></div>
-      <div class="set"><div class="set-label">Plancha</div><div>3 × 45 seg</div></div>
-      <div class="log-row"><input type="text" placeholder="notas (seg/reps)" id="full-core-kg" style="flex:2"><input type="number" placeholder="—" id="full-core-reps" style="display:none"><button onclick="logSet('full-core')">Guardar</button></div>
-      <div class="log-hist" id="full-core-hist"></div>
+    <div class="section-label">Hombro</div>
+    <div class="ex" data-id="fb-hombro">
+      <div class="ex-head"><div class="ex-name">4. Press militar + Elevaciones frontales</div><div class="ex-badge">Hipertrofia</div></div>
+      <div class="set"><div class="set-label">Press: 2 series</div><div class="set-val">20 kg/mano · 8–10 reps</div></div>
+      <div class="set"><div class="set-label">Frontales: 2 series</div><div class="set-val">10 kg/mano · 10 reps/lado</div></div>
+      <div class="log-row"><input type="number" placeholder="kg" id="fb-hombro-kg"><input type="number" placeholder="reps" id="fb-hombro-reps"><button onclick="logSet('fb-hombro')">Guardar</button></div>
+      <div class="log-hist" id="fb-hombro-hist"></div>
     </div>
 
-    <div class="tip">Cardio: cinta, inclinación 10, velocidad 4.5–5, 30 min.</div>
+    <div class="section-label">Core</div>
+    <div class="ex" data-id="fb-core">
+      <div class="ex-head"><div class="ex-name">5. Circuito core</div><div class="ex-badge">Resistencia</div></div>
+      <div class="set"><div class="set-label">Crunch</div><div class="set-val">3 × 25 reps</div></div>
+      <div class="set"><div class="set-label">Bicicleta abdominal</div><div class="set-val">3 × 50 cruces</div></div>
+      <div class="set"><div class="set-label">Plank</div><div class="set-val">3 × 45–60 seg</div></div>
+      <div class="log-row"><input type="text" placeholder="notas (seg/reps)" id="fb-core-kg" style="flex:2"><button onclick="logSet('fb-core')">Guardar</button></div>
+      <div class="log-hist" id="fb-core-hist"></div>
+    </div>
+
+    <div class="cardio"><div class="cardio-label">Cardio final</div>20 min caminata · inclinación 10 · velocidad 4.5–5</div>
   </div>
 
   <!-- REGLAS -->
-  <div id="reglas" class="panel">
-    <div class="day-title">Reglas de progresión</div>
+  <div id="rules" class="panel">
+    <div class="day-title">Reglas clave</div>
+
+    <div class="rule-box">
+      <div class="rule-title">Cuándo subir de peso</div>
+      <div class="rule-row"><div class="num">1</div><div>Completa todas las series en rango objetivo con buena técnica → sube el mínimo (2.5 kg mancuernas, 5 kg barra/máquina).</div></div>
+      <div class="rule-row"><div class="num">2</div><div>Compuestos: 3 sesiones consecutivas en rango = sube. Suele ser <strong>2–3 semanas</strong>.</div></div>
+      <div class="rule-row"><div class="num">3</div><div>Aislamiento: mismo criterio, suele tardar <strong>3–4 semanas</strong>.</div></div>
+      <div class="rule-row"><div class="num warn">!</div><div>Si pasan más de 4 semanas sin progresar en ningún ejercicio, el problema es nutrición o descanso, no el entrenamiento.</div></div>
+    </div>
 
     <div class="rule-box">
       <div class="rule-title">Rangos de repeticiones</div>
-      <div class="rule-row"><div class="num">F</div><div><strong>6–8 reps:</strong> fuerza. Compuestos pesados cuando toque subir carga.</div></div>
-      <div class="rule-row"><div class="num">H</div><div><strong>8–12 reps:</strong> hipertrofia. Aquí debe caer la mayoría del trabajo.</div></div>
+      <div class="rule-row"><div class="num">F</div><div><strong>1–5 reps:</strong> fuerza pura. Solo en calentamientos pesados.</div></div>
+      <div class="rule-row"><div class="num">H</div><div><strong>6–12 reps:</strong> zona óptima de hipertrofia. Aquí debe caer la mayoría del trabajo.</div></div>
       <div class="rule-row"><div class="num">R</div><div><strong>12–20 reps:</strong> resistencia. Gemelos, core, drop sets finales.</div></div>
     </div>
 
     <div class="rule-box">
-      <div class="rule-title">Progresión de carga</div>
-      <div class="rule-row"><div class="num">1</div><div>Compuestos: sube peso cada 2–3 semanas cuando completes todas las series en el techo del rango.</div></div>
-      <div class="rule-row"><div class="num">2</div><div>Aislamiento: sube cada 3–4 semanas, incrementos pequeños (2.5–5 kg).</div></div>
-      <div class="rule-row"><div class="num">3</div><div>Nunca subas peso sacrificando técnica. Prefiere una rep menos con buena forma.</div></div>
-    </div>
-
-    <div class="rule-box">
-      <div class="rule-title">Técnicas de fallo (entrenando solo)</div>
+      <div class="rule-title">Técnicas de fallo (sin compañero)</div>
       <div class="rule-row"><div class="num">1</div><div><strong>Rest-pause:</strong> fallo → 10–15 seg → 2–3 reps más. Ideal en polea/máquinas.</div></div>
       <div class="rule-row"><div class="num">2</div><div><strong>Drop set:</strong> fallo → baja 20–30% → sigue. Solo última serie.</div></div>
       <div class="rule-row"><div class="num">3</div><div><strong>Negativo lento:</strong> 3–4 seg bajando. Más daño muscular sin más carga.</div></div>
@@ -272,9 +323,15 @@ h1{font-size:20px;font-weight:700;}
     </div>
 
     <div class="rule-box">
+      <div class="rule-title">Exportar registro</div>
+      <div class="rule-row"><div class="num">·</div><div>Descarga un CSV con todo tu historial (ejercicio, fecha, kg, reps). Se abre directo en Excel o se importa en Airtable.</div></div>
+      <button onclick="exportCSV()" style="background:var(--accent);border:none;color:#08110d;font-weight:700;border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer;width:100%;">Exportar CSV</button>
+    </div>
+
+    <div class="rule-box">
       <div class="rule-title">Chequeo cada 4 semanas</div>
       <div class="rule-row"><div class="num">1</div><div>Foto frontal, lateral y espalda. Misma hora, misma luz.</div></div>
-      <div class="rule-row"><div class="num">2</div><div>¿Subiste peso en ≥2 ejercicios por día? Si no → revisa nutrición/descanso antes de añadir volumen.</div></div>
+      <div class="rule-row"><div class="num">2</div><div>¿Subiste peso en ≥2 ejercicios por día? Si no, revisa nutrición/descanso antes de añadir volumen.</div></div>
     </div>
   </div>
 </div>
@@ -293,16 +350,18 @@ function getData(){
 function saveData(d){ localStorage.setItem('logs', JSON.stringify(d)); }
 
 function logSet(id){
-  const kg = document.getElementById(id+'-kg').value;
-  const reps = document.getElementById(id+'-reps').value;
+  const kgEl = document.getElementById(id+'-kg');
+  const repsEl = document.getElementById(id+'-reps');
+  const kg = kgEl ? kgEl.value : '';
+  const reps = repsEl ? repsEl.value : '';
   if(!kg) return;
   const d = getData();
   if(!d[id]) d[id] = [];
   const prevMax = d[id].reduce((m,e)=>Math.max(m, parseFloat(e.kg)||0), 0);
   d[id].push({date: new Date().toISOString().slice(0,10), kg, reps});
   saveData(d);
-  document.getElementById(id+'-kg').value='';
-  document.getElementById(id+'-reps').value='';
+  kgEl.value='';
+  if(repsEl) repsEl.value='';
   renderHist(id, parseFloat(kg) > prevMax && prevMax > 0);
 }
 
@@ -327,6 +386,26 @@ function logBW(){
 function renderBW(){
   const d = (getData().bw||[]).slice(-8).reverse();
   document.getElementById('bw-list').innerHTML = d.map(e=>`${e.date}: ${e.kg} kg`).join('<br>');
+}
+
+function exportCSV(){
+  const d = getData();
+  const rows = [['ejercicio','fecha','kg','reps']];
+  Object.keys(d).forEach(id=>{
+    if(id === 'bw') return;
+    d[id].forEach(e=> rows.push([id, e.date, e.kg, e.reps||'']));
+  });
+  if(d.bw){
+    d.bw.forEach(e=> rows.push(['peso_corporal', e.date, e.kg, '']));
+  }
+  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `progreso_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 document.querySelectorAll('[id$="-hist"]').forEach(el=>{
